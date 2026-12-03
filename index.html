@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLARIS — Photorealistic 3D Solar System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body>
+  <div id="canvas-container"></div>
+  <div id="labels-layer" aria-hidden="true"></div>
+
+  <!-- Loading Overlay -->
+  <div id="loading-screen">
+    <div class="loader-orbit">
+      <div class="loader-sun"></div>
+      <div class="loader-ring r1"><div class="loader-planet p1"></div></div>
+      <div class="loader-ring r2"><div class="loader-planet p2"></div></div>
+      <div class="loader-ring r3"><div class="loader-planet p3"></div></div>
+    </div>
+    <h1 class="loader-title">SOLARIS</h1>
+    <p id="loading-status" class="loader-status">Synthesizing planetary atmospheres &amp; Keplerian ephemeris…</p>
+    <div class="loader-bar-track">
+      <div id="loading-bar" class="loader-bar-fill"></div>
+    </div>
+  </div>
+
+  <!-- Top Telemetry Bar -->
+  <header id="hud-top" class="hud-panel">
+    <div class="brand-cluster">
+      <div class="brand-dot"></div>
+      <div>
+        <div class="brand-name">SOLARIS <span class="brand-tag">REAL-TIME 3D OBSERVATORY</span></div>
+        <div class="brand-sub" id="sim-date-display">Loading Ephemeris…</div>
+      </div>
+    </div>
+
+    <div class="top-controls">
+      <button id="btn-live-digest" class="pill-btn digest-btn" title="Open Live Celestial Digest">
+        <span class="pulse-dot"></span>
+        <span>Sky Digest</span>
+      </button>
+      <button id="btn-tour" class="pill-btn" title="Start Cinematic Solar System Tour">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+        <span>Cinematic Tour</span>
+      </button>
+      <button id="btn-scale-mode" class="pill-btn" title="Toggle Cinematic vs Realistic Proportions">
+        <span id="scale-mode-label">Scale: Cinematic</span>
+      </button>
+      <button id="btn-settings" class="icon-btn" title="Visual Layers &amp; Graphics Settings" aria-label="Settings">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+      <button id="btn-overview" class="icon-btn" title="Reset to Solar System Overview (0)" aria-label="Reset View">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="9"></circle>
+          <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(-24 12 12)"></ellipse>
+          <circle cx="12" cy="12" r="2" fill="currentColor"></circle>
+        </svg>
+      </button>
+      <button id="btn-hide-hud" class="icon-btn" title="Toggle Clean Cinema Mode (H)" aria-label="Hide HUD">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Visual Layers / Settings Popover -->
+  <aside id="settings-popover" class="hud-panel hidden">
+    <div class="panel-header">
+      <span>Display &amp; Observatory Layers</span>
+      <button class="close-btn" id="close-settings">&times;</button>
+    </div>
+    <div class="toggle-list">
+      <label class="toggle-row"><span>Orbital Trajectories</span><input type="checkbox" id="toggle-orbits" checked /></label>
+      <label class="toggle-row"><span>Planet &amp; Moon Labels</span><input type="checkbox" id="toggle-labels" checked /></label>
+      <label class="toggle-row"><span>Planetary Moons</span><input type="checkbox" id="toggle-moons" checked /></label>
+      <label class="toggle-row"><span>Asteroid &amp; Kuiper Belts</span><input type="checkbox" id="toggle-asteroids" checked /></label>
+      <label class="toggle-row"><span>Comet Halley &amp; Solar Tail</span><input type="checkbox" id="toggle-comet" checked /></label>
+      <label class="toggle-row"><span>Cinematic Bloom Glow</span><input type="checkbox" id="toggle-bloom" checked /></label>
+      <label class="toggle-row"><span>Ecliptic Reference Grid</span><input type="checkbox" id="toggle-grid" /></label>
+    </div>
+    <div class="slider-group">
+      <div class="slider-header"><span>Bloom Intensity</span><span id="bloom-val">0.62</span></div>
+      <input type="range" id="slider-bloom" min="0" max="1.4" step="0.02" value="0.62" />
+    </div>
+    <div class="slider-group">
+      <div class="slider-header"><span>Ambient Starlight</span><span id="ambient-val">0.18</span></div>
+      <input type="range" id="slider-ambient" min="0.02" max="0.65" step="0.01" value="0.18" />
+    </div>
+  </aside>
+
+  <!-- Left Planet / Moon Inspector Drawer -->
+  <aside id="inspector-panel" class="hud-panel hidden">
+    <div class="inspector-hero">
+      <div class="inspector-badge" id="inspector-type">TERRESTRIAL PLANET</div>
+      <button class="close-btn" id="close-inspector">&times;</button>
+    </div>
+    <h2 id="inspector-name">Earth</h2>
+    <p id="inspector-tagline" class="inspector-tagline">The Pale Blue Dot — Only known harbor of life</p>
+
+    <div class="stats-grid" id="inspector-stats"></div>
+
+    <div class="live-telemetry-box">
+      <div class="section-micro-title">LIVE HELIOCENTRIC TELEMETRY</div>
+      <div class="telemetry-row"><span>Solar Distance</span><strong id="tel-distance">—</strong></div>
+      <div class="telemetry-row"><span>Heliocentric Lon.</span><strong id="tel-lon">—</strong></div>
+      <div class="telemetry-row"><span>Orbital Velocity</span><strong id="tel-vel">—</strong></div>
+      <div class="telemetry-row" id="tel-moon-phase-row" style="display:none;"><span>Lunar Phase</span><strong id="tel-moon-phase">—</strong></div>
+    </div>
+
+    <div id="inspector-moons-wrap" class="moons-section hidden">
+      <div class="section-micro-title">MAJOR MOONS — CLICK TO FLY</div>
+      <div id="inspector-moons-list" class="moon-chips"></div>
+    </div>
+
+    <p id="inspector-desc" class="inspector-desc"></p>
+
+    <div class="inspector-actions">
+      <button id="btn-surface-close" class="action-btn primary">Close Orbit View</button>
+      <button id="btn-parent-body" class="action-btn hidden">Return to Planet</button>
+    </div>
+  </aside>
+
+  <!-- Right Live Celestial Digest Panel (Powered by Automation) -->
+  <aside id="digest-panel" class="hud-panel hidden">
+    <div class="panel-header">
+      <div>
+        <div class="section-micro-title" style="margin-bottom:2px;">AUTOMATED OBSERVATORY FEED</div>
+        <span>Daily Celestial Digest</span>
+      </div>
+      <button class="close-btn" id="close-digest">&times;</button>
+    </div>
+    <div id="digest-content" class="digest-body">
+      <p class="digest-loading">Loading celestial telemetry…</p>
+    </div>
+  </aside>
+
+  <!-- Tour Caption Banner -->
+  <div id="tour-banner" class="hud-panel hidden">
+    <div class="tour-step-tag" id="tour-step-tag">STOP 1 / 11</div>
+    <div class="tour-title" id="tour-title">The Sun — Our G2V Main-Sequence Star</div>
+    <div class="tour-caption" id="tour-caption"></div>
+    <div class="tour-controls">
+      <button id="btn-tour-prev" class="mini-btn">Prev</button>
+      <button id="btn-tour-next" class="mini-btn">Next</button>
+      <button id="btn-tour-stop" class="mini-btn danger">Exit Tour</button>
+    </div>
+  </div>
+
+  <!-- Bottom Control Dock: Time Machine + Planet Navigator -->
+  <footer id="hud-bottom">
+    <div id="time-bar" class="hud-panel">
+      <div class="time-buttons">
+        <button id="btn-rev" class="mini-icon-btn" title="Reverse Time">&laquo;</button>
+        <button id="btn-play-pause" class="mini-icon-btn active" title="Play / Pause (Space)">
+          <span id="play-pause-icon">&#10074;&#10074;</span>
+        </button>
+        <button id="btn-fwd" class="mini-icon-btn" title="Fast Forward">&raquo;</button>
+        <button id="btn-now" class="mini-text-btn" title="Jump to Current Real-World Time">LIVE NOW</button>
+      </div>
+      <div class="speed-control">
+        <input type="range" id="time-speed-slider" min="-6" max="6" step="0.1" value="1.5" />
+        <span id="time-speed-label" class="mono">1 day / sec</span>
+      </div>
+    </div>
+
+    <nav id="planet-dock" class="hud-panel" aria-label="Celestial Bodies">
+      <!-- Populated dynamically -->
+    </nav>
+  </footer>
+
+  <!-- Floating Restore HUD button (visible only in cinema mode) -->
+  <button id="btn-restore-hud" class="hud-panel hidden">Show HUD (H)</button>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

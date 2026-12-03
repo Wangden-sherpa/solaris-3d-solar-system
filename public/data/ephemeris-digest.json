@@ -1,0 +1,129 @@
+{
+  "generatedAtISO": "2026-12-02T22:11:37.253Z",
+  "julianDay": 2461377.42474,
+  "lunar": {
+    "phaseName": "Waning Crescent",
+    "illuminationPct": 39.2,
+    "ageDays": 23.17
+  },
+  "highlights": [
+    {
+      "title": "Prime Viewing Target: Saturn",
+      "detail": "Saturn is evening sky (117° e) at 8.9233 AU (1334.91M km from Earth), traveling at 9.77 km/s."
+    },
+    {
+      "title": "Saturn – Neptune Heliocentric Alignment",
+      "detail": "Separated by just 10.0° in heliocentric longitude (Aries / Aries)."
+    }
+  ],
+  "planets": [
+    {
+      "id": "mercury",
+      "name": "Mercury",
+      "sunDistanceAU": 0.4061,
+      "earthDistanceAU": 1.2509,
+      "earthDistanceMkm": 187.13,
+      "orbitalVelocityKms": 45.58,
+      "heliocentricLonDeg": 192.76,
+      "constellationRegion": "Scorpius",
+      "elongationDeg": 15.9,
+      "visibility": "Morning Sky (16° W)"
+    },
+    {
+      "id": "venus",
+      "name": "Venus",
+      "sunDistanceAU": 0.7194,
+      "earthDistanceAU": 0.4396,
+      "earthDistanceMkm": 65.76,
+      "orbitalVelocityKms": 35.21,
+      "heliocentricLonDeg": 94.31,
+      "constellationRegion": "Libra",
+      "elongationDeg": 41.6,
+      "visibility": "Morning Sky (42° W)"
+    },
+    {
+      "id": "earth",
+      "name": "Earth",
+      "sunDistanceAU": 0.9859,
+      "earthDistanceAU": 0,
+      "earthDistanceMkm": 0,
+      "orbitalVelocityKms": 30.21,
+      "heliocentricLonDeg": 70.37,
+      "constellationRegion": "Gemini",
+      "elongationDeg": 0,
+      "visibility": "Host Planet"
+    },
+    {
+      "id": "mars",
+      "name": "Mars",
+      "sunDistanceAU": 1.6253,
+      "earthDistanceAU": 1.1606,
+      "earthDistanceMkm": 173.63,
+      "orbitalVelocityKms": 22.57,
+      "heliocentricLonDeg": 115.33,
+      "constellationRegion": "Virgo",
+      "elongationDeg": 98.1,
+      "visibility": "Morning Sky (98° W)"
+    },
+    {
+      "id": "jupiter",
+      "name": "Jupiter",
+      "sunDistanceAU": 5.3247,
+      "earthDistanceAU": 5.0019,
+      "earthDistanceMkm": 748.27,
+      "orbitalVelocityKms": 12.76,
+      "heliocentricLonDeg": 136.15,
+      "constellationRegion": "Leo",
+      "elongationDeg": 103.9,
+      "visibility": "Morning Sky (104° W)"
+    },
+    {
+      "id": "saturn",
+      "name": "Saturn",
+      "sunDistanceAU": 9.4161,
+      "earthDistanceAU": 8.9233,
+      "earthDistanceMkm": 1334.91,
+      "orbitalVelocityKms": 9.77,
+      "heliocentricLonDeg": 13.03,
+      "constellationRegion": "Aries",
+      "elongationDeg": 117.3,
+      "visibility": "Evening Sky (117° E)"
+    },
+    {
+      "id": "uranus",
+      "name": "Uranus",
+      "sunDistanceAU": 19.4247,
+      "earthDistanceAU": 18.4466,
+      "earthDistanceMkm": 2759.57,
+      "orbitalVelocityKms": 6.72,
+      "heliocentricLonDeg": 63.37,
+      "constellationRegion": "Gemini",
+      "elongationDeg": 172.6,
+      "visibility": "Near Opposition (Bright All Night)"
+    },
+    {
+      "id": "neptune",
+      "name": "Neptune",
+      "sunDistanceAU": 29.8763,
+      "earthDistanceAU": 29.5107,
+      "earthDistanceMkm": 4414.74,
+      "orbitalVelocityKms": 5.47,
+      "heliocentricLonDeg": 3.02,
+      "constellationRegion": "Aries",
+      "elongationDeg": 110.9,
+      "visibility": "Evening Sky (111° E)"
+    },
+    {
+      "id": "pluto",
+      "name": "Pluto",
+      "sunDistanceAU": 35.658,
+      "earthDistanceAU": 36.2431,
+      "earthDistanceMkm": 5421.89,
+      "orbitalVelocityKms": 5.22,
+      "heliocentricLonDeg": 304.49,
+      "constellationRegion": "Aquarius",
+      "elongationDeg": 52.8,
+      "visibility": "Evening Sky (53° E)"
+    }
+  ]
+}
